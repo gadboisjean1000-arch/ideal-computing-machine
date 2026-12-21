@@ -1,0 +1,61 @@
+# Configuration Serena MCP souveraine pour Supela-K3-Omega
+# Aligne sur src/serena/resources/project.template.yml (gadboisjean1000-arch/Arborescence)
+project_name: "supela-k3-workspace"
+
+language_servers: ["python"]
+encoding: "utf-8"
+
+# Zero-Bash a l'activation : aucune commande shell automatique
+activation_command:
+activation_command_timeout: 180
+
+line_ending: "lf"
+
+# Socle FOSS 0$ par defaut (LSP). Pour un IDE JetBrains local, surcharger dans
+# .serena/project.local.yml (ignore par Git) ou ~/.serena/serena_config.yml.
+language_backend: "LSP"
+
+ignore_all_files_in_gitignore: true
+ls_specific_settings: {}
+ls_workspace_folders: ["."]
+ls_additional_workspace_folders: []
+
+ignored_paths:
+  - ".venv/**"
+  - ".venv_*/**"
+  - "**/__pycache__/**"
+  - "tests/__pycache__/**"
+  - "quarantine/**"
+  - "data/**"
+  - "notebooks/**"
+  - "*.pyc"
+  - "*.nc"
+  - "Document_Maitre_v1.0_archive.md"
+
+read_only: false
+
+# Confinement Zero-Bash : suppression explicite de l'outil shell cote agent MCP
+excluded_tools:
+  - "execute_shell_command"
+
+included_optional_tools: []
+fixed_tools: []
+added_modes: ["no-onboarding"]
+
+read_only_memory_patterns:
+  - "supela_canonical_.*"
+
+ignored_memory_patterns: []
+
+initial_prompt: |
+  Vous operez dans le cadre souverain Supela-K3-Omega (depot supela-k3-workspace).
+  {{ embed_memory("supela_canonical_k3_invariants") }}
+  Avant toute modification de code :
+  1. Lisez egalement les memoires canoniques en lecture seule :
+     `supela_canonical_architecture` et `supela_canonical_commands`.
+  2. Utilisez les outils symboliques Serena (par ex. `{{ tool_names['find_symbol'] }}`)
+     pour la navigation et le refactoring ; ne contournez jamais le confinement Zero-Bash.
+  3. Respectez strictement la posture fail-closed Zero-Trust, la Regle 4
+     (separation explicite `observed`, `inferred`, `not_demonstrated`) et mettez a jour
+     le manifeste `INTEGRITY.json` correspondant des qu'un fichier scelle est modifie.
+  4. N'ecrivez jamais de secret, d'identifiant en clair ou d'`auth_secret` dans le depot.

@@ -1,0 +1,76 @@
+# Profil souverain Supela-K3-Omega — Outillage reseau, TLS, Mistral Vibe et Python 3.15
+# Conforme a la Phase 0 (DRAFT) du protocole Supela_Omega_Integration_Protocol.md et a la Regle 4.
+
+[meta]
+module = "supela_config"
+framework = "Supela-K3-Omega"
+status = "DRAFT"
+version = "0.1.0"
+temporal_context_utc = "2026-12-05T00:00:00Z"
+revision_conditions = [
+    "Nouvelle version majeure de la CLI/TUI Rust Mistral Vibe modifiant /proxy-setup ou config.toml",
+    "Publication officielle de wheels PyPI h5py pour cp315-win_amd64",
+    "Changement d'autorite de certification (CA) ou de politique proxy d'entreprise",
+]
+archiving_mode = "local-git-sha256-k3"
+
+[axes]
+vr_terre = "Inventaire local certifie : OS, PowerShell, curl.exe (Schannel/OpenSSL), Python 3.11-3.15, certificats racines et integrite SHA-256"
+vr_mer = "Observation bornee du present : diagnostic TLS/HTTP/407 sans fuite de secrets et lecture redactee des journaux Vibe"
+vr_ciel = "Projection coherente : generation fail-closed de ~/.vibe/config.toml, variables d'environnement sans mot de passe et install_venv.ps1 compatible cp315"
+
+[security]
+fail_closed = true
+tls_verify = true
+allow_plaintext_proxy_credentials = false
+redact_logs = true
+
+[mistral_vibe]
+rust_cli_default = true
+interactive_proxy_command = "/proxy-setup"
+config_path = "~/.vibe/config.toml"
+logs_path = "~/.vibe/logs/vibe.logs"
+enable_system_trust_store = true
+supported_env_vars = [
+    "HTTP_PROXY",
+    "HTTPS_PROXY",
+    "ALL_PROXY",
+    "NO_PROXY",
+    "SSL_CERT_FILE",
+    "SSL_CERT_DIR",
+]
+target_api_url = "https://console.mistral.ai/api/"
+
+[proxy_template]
+http = ""
+https = ""
+no_proxy = ["localhost", "127.0.0.1", "::1"]
+ssl_cert_file = ""
+
+[repository]
+url = "https://github.com/gadboisjean1000-arch/supela-k3-workspace.git"
+default_branch = "main"
+git_install_ref = "git+https://github.com/gadboisjean1000-arch/supela-k3-workspace.git@main"
+pyproject_path = "pyproject.toml"
+
+[python_env]
+package_manager = "uv"
+fallback_package_manager = "pip"
+uv_native_tls = true
+pyproject_file = "pyproject.toml"
+venv_path = ".venv_pca"
+tested_interpreters = ["3.11", "3.13", "3.15"]
+core_packages = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "xarray",
+    "pytest",
+]
+optional_hdf5_packages = ["h5py"]
+h5py_cp315_nightly_index = "https://pypi.anaconda.org/scientific-python-nightly-wheels/simple/"
+netcdf3_engine = "scipy"
+sample_dataset = "data/temperature.nc"
+sample_dataset_format = "CDF-2 (NetCDF-3 64-bit offset, lisible via scipy sans h5py)"

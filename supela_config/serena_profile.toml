@@ -1,0 +1,62 @@
+# Profil souverain Supela-K3-Omega — Integration Serena MCP x Arborescence
+# Conforme a VALIDATEURS.md, au Zero-Bash confinement et a la Regle 4 du Document_Maitre.md.
+
+[meta]
+module = "supela_serena"
+framework = "Supela-K3-Omega"
+status = "DRAFT"
+version = "0.1.0"
+temporal_context_utc = "2026-12-06T00:00:00Z"
+archiving_mode = "local-git-sha256-k3"
+revision_conditions = [
+    "Mise a jour majeure de gadboisjean1000-arch/Arborescence ou oraios/serena modifiant project.yml ou les outils MCP",
+    "Evolution de la contrainte requires-python de Serena (>=3.11, <3.15) vers Python 3.15",
+    "Changement de politique de confinement Zero-Bash ou de backend linguistique local",
+]
+
+[axes]
+vr_terre = "Inventaire certifie : configuration .serena/project.yml, memoires canoniques en lecture seule et empreintes SHA-256 K3"
+vr_mer = "Observation bornee du present : inspection lecture seule de ~/.serena/serena_config.yml avec redaction integrale d'auth_secret et controle loopback"
+vr_ciel = "Projection coherente : generation deterministe sans secret des snippets MCP (antigravity, claude-code, vibe, uvx-arborescence) epingles sur Python 3.13"
+
+[source_repo]
+fork_url = "https://github.com/gadboisjean1000-arch/Arborescence"
+fork_git_install_spec = "git+https://github.com/gadboisjean1000-arch/Arborescence.git@main"
+upstream_url = "https://github.com/oraios/serena"
+license = "MIT"
+requires_python = ">=3.11, <3.15"
+recommended_python = "3.13"
+lsp_cost_usd = 0
+
+[confinement]
+fail_closed = true
+forbid_shell_tool = true
+required_excluded_tools = ["execute_shell_command"]
+forbid_activation_command = true
+require_gitignore_enabled = true
+required_ignored_paths = [
+    ".venv/**",
+    ".venv_*/**",
+    "**/__pycache__/**",
+    "quarantine/**",
+]
+required_read_only_memory_patterns = ["supela_canonical_.*"]
+required_memories = [
+    "supela_canonical_architecture.md",
+    "supela_canonical_k3_invariants.md",
+    "supela_canonical_commands.md",
+]
+allowed_dashboard_bind_hosts = ["127.0.0.1", "localhost", "::1"]
+required_agent_interface = "tools"
+forbid_auth_secret_in_repo = true
+forbid_plaintext_credentials = true
+required_added_modes = ["no-onboarding"]
+usage_reporting_opt_out = true
+single_project_contexts = ["ide", "claude-code"]
+
+[backends]
+default = "LSP"
+allowed = ["LSP", "JetBrains"]
+lsp_exposed_tools_expected = 29
+jetbrains_total_registry_tools = 53
+jetbrains_requires_paid_plugin = true

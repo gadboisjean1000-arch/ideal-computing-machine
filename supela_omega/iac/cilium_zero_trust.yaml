@@ -1,0 +1,48 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: default-deny
+  namespace: supela-ot
+spec:
+  description: "Supela Zero-Trust : refus par defaut de tout trafic entrant et sortant"
+  endpointSelector: {}
+  ingress: []
+  egress: []
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-supervision-to-opcua
+  namespace: supela-ot
+spec:
+  description: "Autorise uniquement la supervision EaaS (Niveau 3.5) vers OPC UA (4840)"
+  endpointSelector:
+    matchLabels:
+      supela.zone: supervision-l35
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            supela.zone: production-l3
+      toPorts:
+        - ports:
+            - port: "4840"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-telemetry-to-dmz
+  namespace: supela-ot
+spec:
+  description: "Autorise la remontee telemetrique signee vers la DMZ OT (8443)"
+  endpointSelector:
+    matchLabels:
+      supela.zone: supervision-l35
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            supela.zone: dmz-ot
+      toPorts:
+        - ports:
+            - port: "8443"
+              protocol: TCP

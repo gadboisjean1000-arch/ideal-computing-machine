@@ -1,0 +1,23 @@
+{
+  "artifact": "SUPELA_BENCH",
+  "version": "0.1.0",
+  "algorithm": "sha256",
+  "generated_utc": "2026-12-05T17:25:45.394303+00:00",
+  "scope": "SHA-256 of on-disk file contents (bytes).",
+  "files": {
+    "supela_bench/__init__.py": "ab519a2bcb5c60a06f04037bb7a809ced9ad7326eef3c9703ef0db36fb14a546",
+    "supela_bench/validator.py": "dba2ebbb7fe215fc2ea75e54b245fab13ca37f0329c21f648ab87b09344778cc",
+    "supela_bench/runner.py": "7a550a08ad4518294cc437814a3d32ba3dc67b3362faef8c1f1e90d7025ea076",
+    "supela_bench/mistral_adapter.py": "2694061960b94ca560ba75a2edf551bf745eb66950aadf156ad7dfb0e6b22585",
+    "supela_bench/README.md": "9d0b1569d481d9cad5a3d55112e1d66fa4e69bbac75e6ecebaa4d33d69b6faf0",
+    "supela_bench/tasks/supela-001-proxy-fail-closed/task.toml": "842fcba557ba1425508ccb2f788caaae8547295927ec6c086b3b50deecbc39e1",
+    "supela_bench/tasks/supela-001-proxy-fail-closed/instruction.md": "5657ef5f97d894aad0a1fe75c4bbf4bf06ee75ad6ee274eb6a1819bcee63bf4a",
+    "supela_bench/tasks/supela-001-proxy-fail-closed/environment/Dockerfile": "1c5da072805442cd5a59871dcdac06ce347338aa50d28ce7fafe0bec284beca2",
+    "supela_bench/tasks/supela-001-proxy-fail-closed/environment/workspace/proxy_gate.py": "de63d626d85aa6747909e6bb6ee5938cb15b42857c940a61cfb140eb8b294547",
+    "supela_bench/tasks/supela-001-proxy-fail-closed/solution/solve_local.py": "ca38187de4104c0cbd6ab94a32d20a77990b8a07e8761c0310fb8f0ba6f91f98",
+    "supela_bench/tasks/supela-001-proxy-fail-closed/solution/solve.sh": "ebb87e7e3116214dfb73d1362ad0d26e4f1dbecc596a2b834b8690306b2d9b90",
+    "supela_bench/tasks/supela-001-proxy-fail-closed/tests/test_outputs.py": "72b6f1ebbf17e0e94559648736196b09b02e7cfa128354d4ea9b4d672007ba26",
+    "supela_bench/tasks/supela-001-proxy-fail-closed/tests/test.sh": "c7c85ec8c6575b8ae7131749f1e86d48f6eec6dc613d117e171cf26e1a78d0d8",
+    "tests/test_supela_bench.py": "5cf4a028c621bd6b82d61938321024a1ad6b5b59bf5c6d66273b881452826e6a"
+  }
+}

@@ -1,0 +1,124 @@
+# Stack Reseau & Securite 0$ (100% Open Source & OS-Native) — Supela-K3-Omega
+# Conforme a VALIDATEURS.md et a la Regle 4 du Document_Maitre.md.
+
+[meta]
+module = "supela_net_zero_cost"
+framework = "Supela-K3-Omega"
+status = "DRAFT"
+version = "0.1.0"
+temporal_context_utc = "2026-12-05T00:00:00Z"
+max_allowed_cost_usd = 0
+archiving_mode = "local-git-sha256-k3"
+revision_conditions = [
+    "Changement de licence open-source d'un composant de la stack 0$",
+    "Passage a une exigence materielle dediee (Data Diode optique physique, HSM qualifie, pare-feu ASIC/FPGA)",
+    "Mise a jour des outils locaux ou de l'environnement reseau d'entreprise",
+]
+
+[[tools]]
+id = "NET-FW-01"
+domain = "Pare-feu & Segmentation Zones/Conduits Purdue"
+replaces_commercial = "Palo Alto / Fortinet / Check Point (licences commerciales)"
+primary_tools = ["OPNsense", "nftables", "ufw", "Windows Defender Firewall (netsh)"]
+license = "BSD-2-Clause / GPL-2.0 / OS-Native"
+cost_usd = 0
+windows_install = "Natif via netsh advfirewall / New-NetFirewallRule (ou VM/routeur OPNsense gratuit)"
+linux_install = "sudo apt-get install -y nftables ufw"
+binary_probes = ["netsh", "nft", "ufw"]
+limits_not_demonstrated = "Offloading materiel ASIC/FPGA et certification IEC 62443-4-2 non fournis par un pare-feu logiciel OS."
+
+[[tools]]
+id = "NET-DPI-02"
+domain = "IDS/IPS & Inspection Protocolaire OT (Modbus/Profinet/OPC UA)"
+replaces_commercial = "Nozomi / Claroty / Dragos"
+primary_tools = ["Suricata", "Zeek", "Wireshark / tshark"]
+license = "GPL-2.0 / BSD-3-Clause"
+cost_usd = 0
+windows_install = "winget install WiresharkFoundation.Wireshark (ou WSL/Docker pour Suricata & Zeek)"
+linux_install = "sudo apt-get install -y suricata zeek tshark"
+binary_probes = ["suricata", "zeek", "tshark"]
+limits_not_demonstrated = "Latence zero-jitter < 1 us sur flux industriel non garantie sans offloading ASIC/FPGA et bench cible."
+
+[[tools]]
+id = "NET-VPN-03"
+domain = "Mesh Zero-Trust & Tunnels Chiffres"
+replaces_commercial = "SD-WAN commercial / Appliances VPN payantes"
+primary_tools = ["WireGuard", "Headscale", "Nebula"]
+license = "GPL-2.0 / BSD-3-Clause / MIT"
+cost_usd = 0
+windows_install = "winget install WireGuard.WireGuard"
+linux_install = "sudo apt-get install -y wireguard wireguard-tools"
+binary_probes = ["wg", "wireguard", "headscale", "nebula"]
+limits_not_demonstrated = "Chiffrement post-quantique materiel et qualification ANSSI / NATO STANAG non demontres."
+
+[[tools]]
+id = "NET-DIODE-04"
+domain = "Relais Unidirectionnel Logique (Repli 0$ avant Data Diode Optique)"
+replaces_commercial = "Passerelles logiques unidirectionnelles commerciales"
+primary_tools = ["socat", "nftables (drop-return)", "SHA-256 / Ed25519 signing", "supela_cert.gates.evaluate_purdue_conduit"]
+license = "GPL-2.0 / MIT"
+cost_usd = 0
+windows_install = "Natif Python (supela_cert.gates) + conteneur Linux/WSL pour socat + nftables"
+linux_install = "sudo apt-get install -y socat nftables"
+binary_probes = ["socat", "nft", "python"]
+limits_not_demonstrated = "Un relais logiciel 0$ ne remplace pas une Data Diode physique par fibre optique unidirectionnelle."
+
+[[tools]]
+id = "NET-PKI-05"
+domain = "PKI Interne, Identite Machine X.509 & mTLS"
+replaces_commercial = "Suites PKI / CA d'entreprise commerciales"
+primary_tools = ["step-ca (smallstep)", "OpenSSL", "Let's Encrypt (ACME)"]
+license = "Apache-2.0 / Apache-2.0-style"
+cost_usd = 0
+windows_install = "winget install Smallstep.step ; winget install ShiningLight.OpenSSL.Light"
+linux_install = "sudo apt-get install -y openssl ; installer step-cli/step-ca depuis releases GitHub"
+binary_probes = ["openssl", "step", "step-ca"]
+limits_not_demonstrated = "Cles privees sur disque sans HSM qualifie restent vulnerables a l'extraction OS."
+
+[[tools]]
+id = "NET-PROXY-06"
+domain = "Reverse Proxy TLS 1.3, mTLS & DNS Filtrant"
+replaces_commercial = "WAF / Load Balancer / DNS Appliances payants"
+primary_tools = ["Caddy", "NGINX", "HAProxy", "Unbound", "CoreDNS", "Pi-hole"]
+license = "Apache-2.0 / BSD-2-Clause / GPL-2.0"
+cost_usd = 0
+windows_install = "winget install CaddyServer.Caddy"
+linux_install = "sudo apt-get install -y caddy nginx haproxy unbound"
+binary_probes = ["caddy", "nginx", "haproxy", "unbound"]
+limits_not_demonstrated = "Protection DDoS volumetrique L3/L4 amont depend du fournisseur d'acces ou d'une DMZ dediee."
+
+[[tools]]
+id = "NET-SIEM-07"
+domain = "SIEM, Collecte de Journaux & Stockage Append-Only"
+replaces_commercial = "Splunk / QRadar / SIEM proprietaires"
+primary_tools = ["Wazuh", "Vector", "Prometheus", "Grafana Loki", "chattr +a", "MinIO Object Lock (self-hosted)"]
+license = "GPL-2.0 / MPL-2.0 / Apache-2.0 / AGPL-3.0"
+cost_usd = 0
+windows_install = "Agent Wazuh / Vector gratuit (serveur SIEM via Docker / Linux)"
+linux_install = "sudo apt-get install -y vector prometheus (et Wazuh / Loki via Docker Compose gratuit)"
+binary_probes = ["vector", "prometheus", "docker"]
+limits_not_demonstrated = "L'immuabilite WORM materielle et la conservation legale exigent un stockage physique dedie."
+
+[[tools]]
+id = "NET-SUPPLY-08"
+domain = "Supply Chain, SBOM, CVE & Scan de Secrets"
+replaces_commercial = "Suites SAST / SCA / SBOM commerciales"
+primary_tools = ["uv", "Syft", "Grype", "Trivy", "Gitleaks", "Sigstore Cosign", "supela_cert.gates.generate_local_sbom"]
+license = "Apache-2.0 / MIT"
+cost_usd = 0
+windows_install = "uv deja installe ; winget install AquaSecurity.Trivy ; winget install Gitleaks.Gitleaks"
+linux_install = "curl -LsSf https://astral.sh/uv/install.sh | sh ; installer trivy/syft/grype/gitleaks"
+binary_probes = ["uv", "trivy", "syft", "grype", "gitleaks", "cosign"]
+limits_not_demonstrated = "Signature materielle HSM et bases CVE hors-ligne exigent une synchronisation et une PKI de release."
+
+[[tools]]
+id = "NET-DIAG-09"
+domain = "Diagnostic Reseau, SSH & Verification TLS Locale"
+replaces_commercial = "Outils de sonde reseau payants"
+primary_tools = ["curl", "OpenSSH", "nmap", "tcpdump", "supela_config.supela_diag.ps1", "supela_config.net_zero_cost"]
+license = "curl / BSD / GPL-2.0 / MIT"
+cost_usd = 0
+windows_install = "curl, OpenSSH et Python deja presents nativement sous Windows ; winget install Insecure.Nmap"
+linux_install = "sudo apt-get install -y curl openssh-client nmap tcpdump"
+binary_probes = ["curl", "ssh", "nmap", "tcpdump", "git", "python"]
+limits_not_demonstrated = "Le diagnostic local ne prouve pas la connectivite derriere un proxy authentifie (407) ou un pare-feu tiers."

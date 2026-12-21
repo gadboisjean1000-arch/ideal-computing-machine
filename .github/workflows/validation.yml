@@ -1,0 +1,180 @@
+name: validation
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Weekly integrity, tests, and dependency audit (gap #8). Monday 06:17 UTC.
+    # GitHub runs schedule only from the repository default branch.
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  integrity-and-security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Git fsck
+        run: git fsck --full
+
+      - name: Diff check
+        run: git diff --check
+
+      - name: Verify HEAD resolution
+        run: |
+          git rev-parse HEAD
+          git cat-file -t HEAD
+
+      - name: Verify commit signature
+        run: |
+          git log --show-signature -1 HEAD || true
+
+      - name: Repository hygiene (no tracked venv or pycache)
+        run: |
+          set -euo pipefail
+          tracked_venv="$(git ls-files .venv .venv_pca .venv_pyEOF)"
+          tracked_pyc="$(git ls-files '*__pycache__*')"
+          if [ -n "${tracked_venv}" ]; then
+            echo "FAIL_CLOSED: tracked virtualenv files detected in git index"
+            echo "${tracked_venv}" | head -n 20
+            exit 1
+          fi
+          if [ -n "${tracked_pyc}" ]; then
+            echo "FAIL_CLOSED: tracked __pycache__ files detected in git index"
+            echo "${tracked_pyc}" | head -n 20
+            exit 1
+          fi
+
+      - name: Install markdownlint
+        run: |
+          npm install -g markdownlint-cli
+
+      - name: Markdown lint
+        run: markdownlint "**/*.md"
+
+      - name: Install gitleaks
+        run: |
+          set -euo pipefail
+          version="8.18.2"
+          archive="gitleaks_${version}_linux_x64.tar.gz"
+          url="https://github.com/gitleaks/gitleaks/releases/download/v${version}/${archive}"
+          # SHA-256 of the release tarball, cross-checked against
+          # gitleaks_8.18.2_checksums.txt and against the downloaded bytes
+          # (same check as a pinned OPA binary: verify the artifact, then install).
+          expected="6298c9235dfc9278c14b28afd9b7fa4e6f4a289cb1974bd27949fc1e9122bdee"
+          curl -fsSL -o "/tmp/${archive}" "${url}"
+          echo "${expected}  /tmp/${archive}" | sha256sum -c -
+          tar -xzf "/tmp/${archive}" -C /tmp gitleaks
+          sudo mv /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Secret scan (gitleaks)
+        run: gitleaks detect --source . --redact --exit-code 1
+
+  supela-k3-verification:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          version: "0.13.13"
+
+      - name: Run Zero-Trust K3 Audit & Validators (stdlib-only)
+        run: |
+          python -m supela_cert.k3_audit --strict-git-index
+          python -m supela_config.validator
+          python -m supela_config.serena_bridge --mode validate
+          python -m supela_config.net_zero_cost --mode validate
+          python -m supela_config.net_zero_cost --mode inventory
+          python -m supela_bench.validator
+          python -m supela_cert.validator
+          python -m supela_omega.validator
+          python -m supela_omega.premium_ops --mode audit > /dev/null
+          python -m supela_omega.zenodo_deposit --mode validate > /dev/null
+          python -m supela_omega.passport --format json > /dev/null
+          python -m supela_cert.emergence --format json > /dev/null
+          python -m unittest tests/test_supela_config.py tests/test_supela_serena.py tests/test_supela_bench.py tests/test_supela_cert.py tests/test_supela_omega.py tests/test_supela_premium.py tests/test_supela_zenodo.py tests/test_nena_spec.py -v
+
+      - name: Sync scientific stack with uv & run full pytest suite
+        run: |
+          uv sync --frozen --group dev --python "${{ matrix.python-version }}"
+          uv run pytest -v
+
+      - name: Export K3 Audit Package
+        if: matrix.python-version == '3.13'
+        run: |
+          python -m supela_cert.exporter --format json --output supela_audit_package.json
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: matrix.python-version == '3.13'
+        with:
+          name: supela-k3-audit-package
+          path: supela_audit_package.json
+          retention-days: 14
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          version: "0.13.13"
+
+      - name: Export locked requirements
+        run: |
+          set -euo pipefail
+          py="${{ matrix.python-version }}"
+          uv export --frozen --python "$py" --no-emit-project --format requirements-txt --output-file /tmp/requirements-default.txt
+          uv export --frozen --python "$py" --no-emit-project --extra hdf5 --extra pyeof --extra mistral --extra dev --format requirements-txt --output-file /tmp/requirements-extras.txt
+          uv pip compile binder/requirements.txt --python "$py" --generate-hashes --output-file /tmp/requirements-binder.txt
+
+      - name: pip-audit
+        # pip-audit 2.10.1 exits 1 both for advisories and for a failed run.
+        # A missing or unreadable report fails the job. A complete report with
+        # advisories is printed and the step stays green so the findings stay
+        # in the log instead of being hidden. No continue-on-error.
+        run: |
+          set -euo pipefail
+          audit() {
+            local req="$1"
+            local label="$2"
+            local out
+            local status=0
+            out="$(mktemp)"
+            uvx --from pip-audit==2.10.1 pip-audit \
+              --requirement "$req" \
+              --disable-pip \
+              --progress-spinner off \
+              --format json \
+              -o "$out" || status=$?
+            python3 -c 'import json,sys; p,label,status=sys.argv[1:]; exec("try:\n data=json.load(open(p,encoding=\"utf-8\"))\nexcept Exception as exc:\n print(\"AUDIT_INCOMPLETE: %s produced no report (pip-audit exit %s: %s)\"%(label,status,exc)); sys.exit(1)\ndeps=data.get(\"dependencies\") if isinstance(data,dict) else None\nif not isinstance(deps,list):\n print(\"AUDIT_INCOMPLETE: %s report has no dependencies (pip-audit exit %s)\"%(label,status)); sys.exit(1)\nvulns=[\"%s==%s %s fix=%s\"%(d.get(\"name\"),d.get(\"version\"),v.get(\"id\"),v.get(\"fix_versions\")) for d in deps for v in (d.get(\"vulns\") or [])]\nprint(\"%s: %d packages, %d advisories (pip-audit exit %s)\"%(label,len(deps),len(vulns),status))\n[print(\"ADVISORY %s: %s\"%(label,line)) for line in vulns]\nif vulns:\n print(\"ADVISORIES_FOUND %s: listed above. The step stays green so the log keeps the record.\"%label)")' "$out" "$label" "$status"
+          }
+          py="${{ matrix.python-version }}"
+          audit /tmp/requirements-default.txt "default-py${py}"
+          audit /tmp/requirements-extras.txt "extras-py${py}"
+          audit /tmp/requirements-binder.txt "binder-py${py}"

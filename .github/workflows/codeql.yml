@@ -1,0 +1,51 @@
+name: CodeQL
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Weekly CodeQL (gap #3 / #8). Monday 06:43 UTC.
+    # GitHub runs schedule only from the repository default branch.
+    - cron: "43 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (python)
+    runs-on: ubuntu-latest
+    # SARIF is kept as a workflow artifact. This private repository does not
+    # have code scanning enabled, and repository settings are out of scope,
+    # so the job does not request security-events: write.
+    # actions: read is required for the analysis step to read this workflow run
+    # while fingerprinting the SARIF. contents: read is restated because job
+    # permissions replace the workflow permissions.
+    permissions:
+      actions: read
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: python
+          build-mode: none
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: /language:python
+          upload: never
+          upload-database: false
+          output: codeql-results
+
+      - name: Upload CodeQL SARIF
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: codeql-python-sarif
+          path: codeql-results
+          retention-days: 14

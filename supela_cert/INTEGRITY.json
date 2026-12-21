@@ -1,0 +1,20 @@
+{
+  "artifact": "SUPELA_CERT",
+  "version": "0.1.0",
+  "algorithm": "sha256",
+  "generated_utc": "2026-12-09T22:24:50.878602+00:00",
+  "scope": "SHA-256 of on-disk file contents (bytes).",
+  "files": {
+    "supela_cert/__init__.py": "09cb45842c88edfd36ec6fcfcc08b94d592d5aeb98a40cb92083b334d16d274c",
+    "supela_cert/cert_profile.toml": "97f5ba2b7b558726f7d7ac1dd038f8997b328e40cbe68b930fb896dfec3e0566",
+    "supela_cert/gates.py": "58434be05dde763c4bc383799f852bac08b75913be0d7b219f907b366f212fe6",
+    "supela_cert/exporter.py": "8787bde4971f878e0c62454bb95a235e360839144be9f115634073af8ed8ab99",
+    "supela_cert/validator.py": "c759bc2e710a5cc39c8c6b728de79462f5d961f889a063ff94ca628ecdf77d99",
+    "supela_cert/emergence.py": "39c982e18ed813bf1a9b5b2a6baa5c4cff9c91f9001b82ee5430e44a3dc00ee2",
+    "supela_cert/k3_audit.py": "cac5df30c20db975d10694adb98a1370d537691b75994bbf4193b18729595752",
+    "supela_cert/README.md": "efba9e48303785fb3894a2ff170b20acc52cda704f4e983260865d5911a84886",
+    "supela_cert/ARCHITECTURE_CCTP_RTM.md": "0e0bfd61f97e36e15438e83eb431befd515f72d6ee125df79bbe923917e8046e",
+    "tests/test_supela_cert.py": "310c1479e2fc87fe85e8da0ac6ff9a734ce1b70e760fe1c162dafdc67553d05c",
+    "supela_cert/anti_artex.py": "a7122557a66b55645307ec9bf406b81fe90afa7e7449b58cc065c5d888fae416"
+  }
+}

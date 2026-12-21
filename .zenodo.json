@@ -1,0 +1,38 @@
+{
+  "title": "Supela-K3-Omega — Cadre souverain, moteur axial, outillage Zero-Trust et audit K3",
+  "version": "2.0.0",
+  "publication_date": "2026-12-06",
+  "upload_type": "software",
+  "description": "Supela-K3-Omega is a deterministic, Zero-Trust mathematical and cryptographic governance framework featuring tri-axial evaluation (VR-Terre, VR-Mer, VR-Ciel), unified multi-scale convergence law P_Supela, K3 SHA-256 manifest verification, formal Coq access-control theorems without Admitted, Zero-Cost FOSS blueprints, and reproducible EOF/PCA workflows. Software verification only; hardware attestation (TPM/HSM/Data Diode) and accredited third-party audits remain explicitly tracked under Rule 4 as not_demonstrated.",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Gadbois, Jean-Francois",
+      "orcid": "0009-0001-5361-6795"
+    }
+  ],
+  "keywords": [
+    "Supela-K3-Omega",
+    "Zero-Trust",
+    "ISO 19011:2026",
+    "IEC 62443",
+    "Bell-LaPadula",
+    "Coq",
+    "Post-Quantum Cryptography",
+    "Empirical Orthogonal Functions"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/gadboisjean1000-arch/Supela-K3-Omega",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/gadboisjean1000-arch/supela-aims-audit",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Timestamp reference: 2026-12-06T19:41:00Z (07:41 UTC-12:00). Contact: gadboisjean1000@gmail.com. Source workspace supela-k3-workspace is PRIVATE; public Zenodo/GitHub webhook archiving targets public repositories (Supela-K3-Omega / supela-aims-audit)."
+}

@@ -1,0 +1,30 @@
+{
+  "artifact": "SUPELA_CONFIG",
+  "version": "0.1.0",
+  "algorithm": "sha256",
+  "generated_utc": "2026-12-09T22:55:45.681797+00:00",
+  "scope": "SHA-256 of on-disk file contents (bytes).",
+  "files": {
+    "pyproject.toml": "448ddc9c8c6038c956cd841db0c9f60841dce15c51afc8ba9f60dd0c82d58db4",
+    "BINDER.md": "caa66e5a1ab89a6702aaa005d9340d76cdcbc85dd5e45785c1a0c13d7d0f4e6c",
+    "install_venv.ps1": "d8b5f42871dfc1f44b0c17bf94e6bf49846ad6307972247dc5dfcdbd89d13a7e",
+    "supela_config/__init__.py": "f858e1dd4d9e731a7d59963a0c59a49d8bcfe0f687df3958aaf10bf82de14a37",
+    "supela_config/supela_profile.toml": "82c7f3988a22b46667b1f7db4561d86bc0f53f5fe644ebe969903d8ead3185ec",
+    "supela_config/validator.py": "4d312365b9372f9efd0703f456a6d9e0d4f130f791bc491255f60bd652087422",
+    "supela_config/supela_diag.ps1": "e9789a48399ffa76d3e354f348720b85f6911df1521a5b5bc5fd00ee9e9f1057",
+    "supela_config/supela_secrets.ps1": "a17ef23133b6bc38823c7acb502130f93a4e3c1c2a6bbe51a04a17eaf5888752",
+    "supela_config/net_stack_zero_cost.toml": "9da67ad8cdf81d8fc2f977f41d6bbed8822a4f9453c10f303fcbc574f09570ac",
+    "supela_config/net_zero_cost.py": "0ab078e669f63ecf4eafa8b0abb487a239690150704270c37865dcbc4c8a232b",
+    "supela_config/RESEAU_ZERO_DOLLAR.md": "e131b87ad71b1d5d6f1775dc13e6bb8d8bde94763ee35698cc700f0f9e5c6815",
+    "supela_config/README.md": "89bbd9bbbf54c9bf1522456e1813c157e1f8d5167d2a0dd48214515f0654e530",
+    "tests/test_supela_config.py": "1b513d2bf48a0216925d8d3c936379b843c1b391001c23e400816bb5f48e4794",
+    ".serena/project.yml": "655ab02792c297bd12cc7f95a215a689ea9f88052a61fde235393e15ad6434a6",
+    ".serena/memories/supela_canonical_architecture.md": "522cecc6b744d6aa72096e8131ab9a2d2f59b3d20a262100f897b2670eb51cdf",
+    ".serena/memories/supela_canonical_k3_invariants.md": "0857a86db9d2cf8829054ee68125db1329255d671690e29fd6758578ca220fc6",
+    ".serena/memories/supela_canonical_commands.md": "0be20be72ec179e748e3c50ae384229a34a4bbe99f7228c0519968c5f412d2a7",
+    "supela_config/serena_profile.toml": "5ddd847401128a1792d0cd00eaadd99606f38b88527a358627f2d334a153aacf",
+    "supela_config/serena_bridge.py": "de185c98da7c97e211018266526f6894edbbe09fbb3bf3bd72027959d65503bd",
+    "supela_config/SERENA_INTEGRATION.md": "5372b88d556216a5b218a885c89bcc3c4c94c8211de8d5cdd17e15816efb424f",
+    "tests/test_supela_serena.py": "13c0e42c242673db42294a555fe69ac4e8ec8fc61f08f5db9d9cc47ddb816fb4"
+  }
+}

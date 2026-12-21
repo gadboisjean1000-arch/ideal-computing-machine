@@ -1,0 +1,36 @@
+{
+  "artifact": "PLUS_CORE",
+  "version": "0.4.0",
+  "algorithm": "sha256",
+  "generated_utc": "2026-12-09T21:50:07.393168+00:00",
+  "scope": "SHA-256 of on-disk file contents (bytes).",
+  "files": {
+    "plus_core/__init__.py": "1130741968dea784ee71a1c2acb74cc52ee6cfd2f52037da14a6c4e55bb0d5f2",
+    "plus_core/cost.py": "bdab8416d57c067ad008a1bb8afedcca69247934c529069595ff9728dbb380de",
+    "plus_core/law.py": "4e3f699bfbc6b7013ae10874cc7912417b3df76e9ae9b444691ebb9c51ef69ba",
+    "plus_core/core.py": "15a7fc048eff1a78c91601caf5c8f74d981cd1765eb639cccfc47e246508061a",
+    "plus_core/graph.py": "6afbb49c2ee16b72d11c7f8820f67833627079cc5a8daae0cbd624d87d347e85",
+    "plus_core/semantic.py": "d9cf3ddf6166f6b20fc313944585510d6b031b516a6c545b05059eaaad5194db",
+    "plus_core/example_use.py": "a1750f4a926ec9e86df53821459f8cd3c801462b9c8b43eb75e79f23485a0f28",
+    "plus_core/README.md": "a98ba65a02b1bb60313657b0a888ee5499cf3fbbead609e83a9bb280ee3418d9",
+    "tests/test_plus_core.py": "952d2976f0d36b4dcf8507ff9b05ed28cec1c98675d30a167045688d231180d3",
+    "tests/test_plus_core_graph.py": "940fc3d3086f20d6c48261a621f450401bccdaf9efecf0c53d85249f6148807a",
+    "tests/test_plus_core_robustness.py": "97891a8a6a70e41e78978a17ec826f39d0830450429281497571c72b1f5d843d",
+    "tests/test_plus_core_semantic.py": "4f11c1e5d5e6ee21f78fc0e256d2fbcb16ff665610795a805dc87b54677c9430",
+    "ROADMAP_PLUS_CORE.md": "c02b0394e04d7c366d21c04718264c97e46b0ac4bc9458d1b30f1ef22a20ba81"
+  },
+  "tests": {
+    "suite": "tests/",
+    "expected_passed": 46,
+    "interpreters": [
+      "py3.11",
+      "py3.13",
+      "py3.15"
+    ]
+  },
+  "semantic_dimension": {
+    "default": "neutral",
+    "opt_in": "scorer + lambda_sem",
+    "warning": "KeywordScorer rudimentary, not real semantics"
+  }
+}

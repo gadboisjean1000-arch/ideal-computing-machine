@@ -1,0 +1,27 @@
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtual environments -------------------------------------------------
+.venv/
+.venv_*/
+venv/
+env/
+
+# --- OS / editor ----------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+
+# --- Build artifacts ------------------------------------------------------
+build/
+dist/
+
+# --- Serena MCP runtime (keep .serena/project.yml & .serena/memories/) ---
+.serena/cache/
+.serena/logs/
+.serena/project.local.yml

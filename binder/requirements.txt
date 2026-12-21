@@ -1,0 +1,13 @@
+# Dépendances pour lancer excited-meitner sur mybinder.org (repo2docker)
+# ---------------------------------------------------------------
+# Portée : scripts EOF/PCA *sans R* (run_eof_pca_netcdf.py) et module plus_core.
+# pyEOF / rpy2 sont volontairement EXCLUS : ils exigent un moteur R qui n'est
+# pas disponible sur le service public Binder sans configuration lourde.
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+h5py
+xarray
+pytest

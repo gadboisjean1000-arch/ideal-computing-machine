@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Supela-K3-Omega — Cadre souverain, moteur axial, outillage Zero-Trust et audit K3"
+message: "If you use Supela-K3-Omega, please cite it using the metadata from this file."
+type: software
+version: "2.0.0"
+date-released: "2026-12-06"
+license: "MIT"
+authors:
+  - family-names: "Gadbois"
+    given-names: "Jean-Francois"
+    email: "gadboisjean1000@gmail.com"
+    orcid: "https://orcid.org/0009-0001-5361-6795"
+repository-code: "https://github.com/gadboisjean1000-arch/supela-k3-workspace"
+url: "https://github.com/gadboisjean1000-arch/Supela-K3-Omega"
+abstract: >
+  Supela-K3-Omega is a deterministic, Zero-Trust mathematical and cryptographic
+  governance framework covering OT/ICS (IEC 62443), Government/Regulatory
+  (ISO 19011:2026, ISO/IEC 42001), Defense MLS (Bell-LaPadula Coq proofs),
+  multi-scale unified convergence law (P_Supela), K3 SHA-256 integrity
+  manifests, and reproducible climate EOF/PCA analysis.
+keywords:
+  - "Supela-K3-Omega"
+  - "Zero-Trust"
+  - "ISO 19011:2026"
+  - "IEC 62443"
+  - "Bell-LaPadula"
+  - "Coq"
+  - "Post-Quantum Cryptography"
+  - "EOF"

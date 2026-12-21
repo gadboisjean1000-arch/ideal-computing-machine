@@ -1,0 +1,7 @@
+title = "Supela K3 gitleaks config"
+
+# Default rules only. Reviewed historical false positives are listed by
+# exact fingerprint in .gitleaksignore (commit:file:rule:line). Gitleaks
+# 8.18.2 accepts a global stopwords allowlist; this file does not use it.
+[extend]
+useDefault = true

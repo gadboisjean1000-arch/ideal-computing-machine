@@ -1,0 +1,106 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supela-k3-workspace"
+version = "2.0.0"
+description = "Supela-K3-Omega — Cadre souverain, moteur axial (core), orchestrateur multi-IA (plus_core), reference NENA (nena_core), outillage Zero-Trust (supela_config) et benchmark Harbor (supela_bench)."
+readme = "Document_Maitre.md"
+requires-python = ">=3.11"
+authors = [{ name = "Jean-Francois Gadbois" }]
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "xarray",
+]
+
+[project.optional-dependencies]
+hdf5 = ["h5py"]
+pyeof = ["pyEOF", "rpy2"]
+mistral = ["mistralai"]
+dev = ["pytest", "mypy", "ruff"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[project.scripts]
+supela-config-validate = "supela_config.validator:main"
+supela-bench-validate = "supela_bench.validator:main"
+supela-bench-run = "supela_bench.runner:main"
+supela-mistral = "supela_bench.mistral_adapter:main"
+supela-cert-validate = "supela_cert.validator:main"
+supela-cert-export = "supela_cert.exporter:main"
+supela-emergence = "supela_cert.emergence:main"
+supela-k3-audit = "supela_cert.k3_audit:main"
+supela-net = "supela_config.net_zero_cost:main"
+supela-serena = "supela_config.serena_bridge:main"
+supela-omega-validate = "supela_omega.validator:main"
+supela-passport = "supela_omega.passport:main"
+supela-premium = "supela_omega.premium_ops:main"
+supela-zenodo = "supela_omega.zenodo_deposit:main"
+
+[project.urls]
+Homepage = "https://github.com/gadboisjean1000-arch/supela-k3-workspace/tree/main"
+Repository = "https://github.com/gadboisjean1000-arch/supela-k3-workspace.git"
+Source = "https://github.com/gadboisjean1000-arch/supela-k3-workspace/tree/main"
+Issues = "https://github.com/gadboisjean1000-arch/supela-k3-workspace/issues"
+Documentation = "https://github.com/gadboisjean1000-arch/supela-k3-workspace/blob/main/Document_Maitre.md"
+
+[tool.setuptools]
+packages = ["core", "plus_core", "supela_config", "supela_bench", "supela_cert", "supela_omega", "nena_core"]
+py-modules = ["run_eof", "run_eof_pca_netcdf", "run_eof_varimax_netcdf"]
+
+[tool.setuptools.package-dir]
+"" = "."
+nena_core = "nena_v0_4_0/nena_core"
+
+[tool.setuptools.package-data]
+supela_config = ["*.toml", "*.json", "*.md", "*.ps1"]
+supela_bench = ["*.json", "*.md"]
+supela_cert = ["*.toml", "*.json", "*.md"]
+supela_omega = ["*.json", "*.md", "scripts/*.sh", "scripts/*.ps1", "formal/*.v", "iac/*.*", "docs/*.md"]
+plus_core = ["*.json", "*.md"]
+
+[tool.uv]
+default-groups = ["dev"]
+native-tls = true
+link-mode = "copy"
+
+[[tool.uv.index]]
+name = "scientific-python-nightly"
+url = "https://pypi.anaconda.org/scientific-python-nightly-wheels/simple/"
+explicit = true  # KEEP: explicit optional index, unused by the locked core set (uv.lock resolves PyPI only). Removing this block shifts the line anchors in tests/test_nena_spec.py (pyproject.toml:80, :97, :103) and drops the uv index name for the cp315 h5py wheel (install_venv.ps1 -UseNightlyH5py, supela_profile.toml h5py_cp315_nightly_index).
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "nena_v0_4_0"]
+
+[tool.supela]
+framework = "Supela-K3-Omega"
+status = "DRAFT"
+temporal_context_utc = "2026-12-05T00:00:00Z"
+archiving_mode = "local-git-sha256-k3"
+repository_url = "https://github.com/gadboisjean1000-arch/supela-k3-workspace.git"
+default_branch = "main"
+git_main_install_spec = "git+https://github.com/gadboisjean1000-arch/supela-k3-workspace.git@main"
+modules = [
+    "core",
+    "plus_core",
+    "supela_config",
+    "supela_bench",
+    "supela_cert",
+    "supela_omega",
+    "nena_v0_4_0/nena_core",
+]
+unformulated_invariants = [
+    "Windows vs WSL/Linux separation: uv 0.13.13 is already installed on Windows; WSL/Linux requires curl -LsSf https://astral.sh/uv/install.sh | sh and PATH update plus official Claude Code CLI installer (pip install anthropic only installs the SDK, not /usr/local/bin/claude).",
+    "GitHub main prerequisite: origin currently tracks feature/section5 and feature/plus-core-fix; local commits must be merged/pushed to origin main for git+...@main and Binder main to resolve latest code.",
+    "Enterprise TLS: native-tls = true in [tool.uv] mirrors enable_system_trust_store = true in Mistral Vibe so corporate/OS root CAs are trusted without disabling TLS verification.",
+    "Python 3.15 (cp315) binary isolation: h5py and pyEOF/rpy2 are excluded from core dependencies so data/temperature.nc (NetCDF-3 CDF-2) works via xarray + scipy without native HDF5/R build failures.",
+    "K3 SHA-256 integrity: supela_config/INTEGRITY.json, supela_bench/INTEGRITY.json and plus_core/INTEGRITY.json are sealed independently and must stay synchronized with on-disk bytes.",
+    "Zero plaintext credentials: proxy URLs and Git install specs containing user:password@ are rejected fail-closed.",
+]

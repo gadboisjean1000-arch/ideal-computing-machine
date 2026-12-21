@@ -1,0 +1,7 @@
+.venv/
+.venv_*/
+venv/
+env/
+quarantine/
+node_modules/
+Document_Maitre_v1.0_archive.md

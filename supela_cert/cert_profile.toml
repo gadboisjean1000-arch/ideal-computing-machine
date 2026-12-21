@@ -1,0 +1,487 @@
+# Profil Supela-K3-Omega de Certifiabilite Multi-Sectorielle (OT/ICS, Gouvernement, Defense)
+# Conforme a VALIDATEURS.md (observed / inferred / not_demonstrated) et a la Regle 4 du Document_Maitre.md.
+
+[meta]
+module = "supela_cert"
+framework = "Supela-K3-Omega"
+status = "DRAFT"
+version = "0.1.0"
+temporal_context_utc = "2026-12-05T00:00:00Z"
+audit_standard = "ISO 19011:2026"
+archiving_mode = "local-git-sha256-k3"
+repository_url = "https://github.com/gadboisjean1000-arch/supela-k3-workspace.git"
+default_branch = "main"
+revision_conditions = [
+    "Evolution des referentiels IEC 62443, ISO 19011:2026, ISO/IEC 15408, ANSSI, NIST PQC ou CMMC",
+    "Acquisition materielle (TPM 2.0, HSM, Data Diode, pare-feu DPI ASIC/FPGA) et campagne de benchmarks cyclictest",
+    "Resultats d'audit tierce partie ou de tests de penetration sur infrastructure cible",
+]
+
+[axes]
+vr_terre = "Inventaire certifie des exigences sectorielles, des artefacts de specification (TOML/CCTP/RTM), du SBOM local et des empreintes SHA-256 K3"
+vr_mer = "Portes deterministes fail-closed du present : budget temps reel (<1 ms / <10 us), conduits Purdue, Data Diode, Bell-LaPadula MLS, IAM OT et ponderation CCTP"
+vr_ciel = "Projection coherente et auditable ISO 19011:2026 : feuille de route 5 etapes / 4 phases OT, cahier des charges PROJET-OT-SEC-2026, RTM et paquet d'audit scelle sans surenchere"
+
+[invariants]
+fail_closed = true
+require_hardware_root_of_trust = true
+require_signed_sbom = true
+require_worm_audit_logs = true
+allow_shared_admin_accounts = false
+allow_unencrypted_ot_it_bridge = false
+max_realtime_latency_ms = 1.0
+max_realtime_jitter_us = 10.0
+min_availability_percent = 99.999
+max_rto_minutes = 15
+
+[sectors.ot_ics]
+name = "Milieu Industriel (OT / ICS)"
+priority_triad = "Disponibilite & Integrite temps reel (< 1 ms)"
+standards = [
+    "IEC 62443-2-1",
+    "IEC 62443-3-3",
+    "IEC 62443-4-2",
+    "NIST SP 800-82",
+    "NIST SP 800-53",
+    "NIS2",
+    "RGPD",
+    "ISO 19011:2026",
+]
+functional_requirements = [
+    "Hardening des controleurs (PLC/RTU) et stations HMI/SCADA (ports USB bloques, whitelisting applicatif)",
+    "Segmentation reseau Purdue / IEC 62443 (Zones & Conduits) avec pare-feux DPI Modbus TCP / Profinet / OPC UA",
+    "Telemetrie & monitoring temps reel via IDS/IPS industriel et SIEM centralise",
+    "Gestion des correctifs validee hors-ligne / bac a sable sans interruption des boucles critiques (< 1 ms)",
+]
+hardware_formal_guarantees = [
+    "Equipements qualifies pour environnements severes (temperature, vibrations)",
+    "Secure Boot (BIOS/UEFI -> Bootloader -> Kernel PREEMPT_RT -> EaaS)",
+    "Hardware Root of Trust (TPM 2.0 / HSM) et Data Diodes optiques unidirectionnelles",
+    "Preuve de non-interférence temporelle sur boucles de controle (cyclictest < 1 ms, jitter < 10 us)",
+]
+certification_targets = ["IEC 62443-3-3", "IEC 62443-4-2", "ISO 27001 / ISO 19011:2026"]
+
+[sectors.government]
+name = "Milieu Gouvernemental"
+priority_triad = "Souverainete, Integrite & Non-repudiation"
+standards = [
+    "ANSSI",
+    "CJIS",
+    "BSI",
+    "ISO/IEC 15408 (Common Criteria)",
+    "FedRAMP",
+    "eIDAS",
+    "ISO 19011:2026",
+]
+functional_requirements = [
+    "Souverainete des donnees : hebergement national et chiffrement de bout en bout",
+    "Controle d'acces renforce RBAC/ABAC avec MFA forte et cartes a puce",
+    "Tracabilite complete par journalisation immuable WORM et non-repudiation",
+]
+hardware_formal_guarantees = [
+    "Modules securises nationaux : HSM qualifies (ex. ANSSI)",
+    "Attestation formelle et reproductibilite des builds logiciels",
+    "Supply Chain securisee : provenance materielle/logicielle et SBOM signe",
+]
+certification_targets = ["Common Criteria EAL4+", "Qualification ANSSI / SecNumCloud", "eIDAS / FedRAMP"]
+
+[sectors.defense]
+name = "Milieu Militaire / Defense"
+priority_triad = "Confidentialite Multi-Niveaux, Survie & Preuve Formelle"
+standards = [
+    "NATO STANAG / EN 4410",
+    "MIL-STD-810",
+    "MIL-STD-461",
+    "CMMC Level 3+",
+    "DoD SRG",
+    "Common Criteria EAL4+ a EAL7",
+    "NIST PQC",
+    "ISO 19011:2026",
+]
+functional_requirements = [
+    "Operations en environnement degrade, haute latence et mode air-gap",
+    "Classification multi-niveaux (Unclassified -> Top Secret) selon Bell-LaPadula (No Read Up / No Write Down)",
+    "Communications cryptographiques renforcees (AES-256 et chiffrement post-quantique NIST PQC)",
+]
+hardware_formal_guarantees = [
+    "Materiel durci MIL-STD-810 / MIL-STD-461 et protection electromagnetique TEMPEST",
+    "HSM militaires avec zeroization physique en cas d'intrusion",
+    "Verification formelle du code critique (B-method, TLA+, Coq, Frama-C) et preuves de non-retrogradation",
+]
+certification_targets = ["Common Criteria EAL7", "CMMC Level 3+", "NATO STANAG"]
+
+[[pillars]]
+id = "P1_REALTIME_VIRTUALIZATION"
+name = "Virtualisation & Conteneurisation Temps Reel"
+domain = "Execution deterministe (< 1 ms)"
+hardware_guarantees = [
+    "Coeurs CPU dedies (affinite stricte), HugePages, passthrough SR-IOV sur NIC physique",
+    "Hyperviseur temps reel Type 1 (Xen RT / RTOS) ou hote Linux PREEMPT_RT",
+]
+software_controls = [
+    "Conteneurs Linux isoles via cgroups v2 (namespaces + pinning CPU)",
+    "Validation systematique cyclictest (latence < 1 ms, jitter moyen < 10 us)",
+]
+regulatory_refs = ["IEC 62443-4-2", "ISO 19011:2026"]
+
+[[pillars]]
+id = "P2_INDUSTRIAL_FIREWALL_DPI"
+name = "Pare-feux Industriels & Inspection Profonde (DPI)"
+domain = "Segmentation reseau Zones & Conduits"
+hardware_guarantees = [
+    "Offloading materiel ASIC/FPGA pour inspection DPI sans degradation de cycle",
+    "Mode failsafe defini par politique de zone",
+]
+software_controls = [
+    "Allow-listing semantique par protocole (Modbus TCP, Profinet, OPC UA)",
+    "Separation stricte des niveaux Purdue (blocage de tout pont direct L4 Enterprise -> L3 Production)",
+]
+regulatory_refs = ["IEC 62443-2-1", "IEC 62443-3-3", "NIST SP 800-82"]
+
+[[pillars]]
+id = "P3_DATA_DIODE_ISOLATION"
+name = "Isolation Physique par Data Diode"
+domain = "Etanchéite unidirectionnelle OT -> IT"
+hardware_guarantees = [
+    "Fibre optique unidirectionnelle (emetteur laser OT -> photorecepteur IT sans voie retour)",
+    "Audit physique des liens (aucun port cuivre bidirectionnel de gestion ponte)",
+]
+software_controls = [
+    "Repli passerelle logique DMZ avec signature numerique des flux sortants et verification d'integrite",
+    "Supervision du debit et alerte fail-closed en cas de coupure ou tentative d'ecriture inverse",
+]
+regulatory_refs = ["IEC 62443-3-3", "ANSSI", "NATO STANAG"]
+
+[[pillars]]
+id = "P4_IAM_OT"
+name = "Gestion Integrale des Identites & Acces (IAM OT)"
+domain = "Authentification forte & Moindre privilege"
+hardware_guarantees = [
+    "Tokens materiels FIDO2/YubiKey et cartes a puce (Smart Cards) pour acces physiques/distants",
+    "HSM pour stockage et signature des certificats X.509 de machines (PKI OT)",
+]
+software_controls = [
+    "Interdiction fail-closed des comptes administrateurs partages",
+    "RBAC + ABAC (fenetre de maintenance, poste certifie) et pre-authentification des conteneurs",
+]
+regulatory_refs = ["IEC 62443-4-2", "NIST SP 800-53 (AC-2, AC-3)", "eIDAS"]
+
+[[pillars]]
+id = "P5_IMMUTABLE_AUDIT_COMPLIANCE"
+name = "Tracabilite Immuable & Conformite Continue"
+domain = "Preuve & Audit ISO 19011:2026"
+hardware_guarantees = [
+    "Stockage WORM (Write Once Read Many) et serveurs SIEM isoles derriere canal unidirectionnel",
+    "TPM 2.0 / Secure Boot pour attestation de demarrage",
+]
+software_controls = [
+    "Journalisation signee a la source, detection de derive (Golden Images) et scanner CVE OT",
+    "SBOM signe (SPDX/CycloneDX), Digital Twin de securite pour tests hors-ligne et journal append-only",
+]
+regulatory_refs = ["IEC 62443-3-3", "ISO 27001", "ISO 19011:2026", "NIS2", "RGPD"]
+
+[[migration_roadmap]]
+stage = 1
+id = "STAGE_1_CONFINEMENT"
+name = "Confinement & Segmentation Totale (Air-Gap Logic)"
+duration_months_estimate = "3-6 mois (combinable avec etape 2, estimation indicative)"
+budget_eur_estimate = "200k - 500k EUR (avec migration materielle, estimation indicative)"
+key_actions = [
+    "Remplacer les conteneurs ouverts par des VMs isolees ou micro-partitions temps reel",
+    "Deployer les Zones & Conduits IEC 62443 et passerelles DMZ industrielles",
+    "Installer des Data Diodes physiques pour les flux critiques OT -> IT",
+]
+deliverables = ["Carte reseau Purdue / IEC 62443", "Matrice des conduits autorises"]
+
+[[migration_roadmap]]
+stage = 2
+id = "STAGE_2_ROOT_OF_TRUST"
+name = "Integrite Materielle (Hardware Root of Trust)"
+duration_months_estimate = "Inclus dans fenetre materielle 3-6 mois (estimation indicative)"
+budget_eur_estimate = "Inclus dans enveloppe materielle 200k - 500k EUR (estimation indicative)"
+key_actions = [
+    "Integrer TPM 2.0 et HSM certifies (ex. ANSSI / Common Criteria EAL4+)",
+    "Activer Secure Boot complet : BIOS/UEFI -> Bootloader -> Kernel -> EaaS",
+    "Option premium : modules PUF pour identification materielle infalsifiable",
+]
+deliverables = ["Architecture PKI OT & HSM", "Preuve d'attestation Secure Boot"]
+
+[[migration_roadmap]]
+stage = 3
+id = "STAGE_3_FORMAL_SBOM"
+name = "Preuves Formelles & SBOM Signe"
+duration_months_estimate = "6-12 mois (avec certification CC, estimation indicative)"
+budget_eur_estimate = "500k - 1M EUR+ (estimation indicative)"
+key_actions = [
+    "Generer et signer un SBOM complet a chaque build avec suivi des CVE",
+    "Verifier formellement les modules critiques (TLA+, Coq, Frama-C, B-method)",
+    "Viser une certification Common Criteria du logiciel critique (EAL4+ a EAL7)",
+]
+deliverables = ["SBOM signe", "Dossier de preuves formelles et cible de securite"]
+
+[[migration_roadmap]]
+stage = 4
+id = "STAGE_4_DEVSECOPS_SUPPLY_CHAIN"
+name = "Supply Chain Securisee (DevSecOps Certifie)"
+duration_months_estimate = "1-2 mois (initialisation et documentation, estimation indicative)"
+budget_eur_estimate = "50k - 100k EUR (estimation indicative)"
+key_actions = [
+    "Isoler et dedier les environnements de build (zero multi-tenancy)",
+    "Signer numeriquement chaque binaire et verifier la provenance des dependances",
+    "Conserver des journaux de compilation immuables",
+]
+deliverables = ["Pipeline de build reproductible", "Certificats de signature de code"]
+
+[[migration_roadmap]]
+stage = 5
+id = "STAGE_5_CONTINUOUS_COMPLIANCE"
+name = "Conformite Reglementaire Continue (ISO 19011:2026)"
+duration_months_estimate = "Continu (revues trimestrielles / annuelles)"
+budget_eur_estimate = "100k - 200k EUR/an (estimation indicative)"
+key_actions = [
+    "Deployer un audit continu automatise et un monitoring base sur des IoC sectoriels",
+    "Nommer un RSSI dedie et organiser des audits tiers (ANSSI, Bureau Veritas, DNV, ABS)",
+    "Maintenir PRA/DRP (RTO <= 15 min) et formation continue des operateurs OT",
+]
+deliverables = ["Rapports d'audit continu", "Preuves de formation et exercices PRA"]
+
+[[ot_migration_phases]]
+phase = 1
+window = "Mois 1-2"
+name = "Audit & Cartographie"
+actions = "Inventaire complet des actifs OT (PLC, HMI, serveurs) et des flux de donnees"
+deliverable = "Carte reseau OT detaillee, matrice des flux et SBOM initial"
+
+[[ot_migration_phases]]
+phase = 2
+window = "Mois 3-6"
+name = "Segmentation & Durcissement"
+actions = "Deploiement des Zones & Conduits IEC 62443, durcissement HMI/SCADA et ports USB"
+deliverable = "Reseau segmente avec pare-feux industriels DPI fonctionnels"
+
+[[ot_migration_phases]]
+phase = 3
+window = "Mois 7-9"
+name = "Integration EaaS Securisee"
+actions = "Deploiement EaaS en supervision (Niveau 3.5) avec PKI OPC UA, comptes dedies et moindre privilege"
+deliverable = "Tests d'intrusion internes et preuve de non-impact temps reel (< 1 ms)"
+
+[[ot_migration_phases]]
+phase = 4
+window = "Mois 10-12"
+name = "Certification & Audit"
+actions = "Audit tierce partie accreditee (IEC 62443-3-3 / 4-2) et plan de remediation"
+deliverable = "Rapport de conformite et dossier de certification"
+
+[[transition_matrix]]
+layer = "CI/CD Pipeline"
+current_eaas_control = "Tests unitaires, linting"
+target_certifiable_control = "Build reproductible, SBOM signe, supply chain verifiee"
+
+[[transition_matrix]]
+layer = "Orchestration"
+current_eaas_control = "Isolation par conteneurs standard"
+target_certifiable_control = "OS durci (PREEMPT_RT / cgroups v2), Secure Boot, attestation materielle TPM"
+
+[[transition_matrix]]
+layer = "Monitoring"
+current_eaas_control = "Logs applicatifs"
+target_certifiable_control = "SIEM industriel, IDS/IPS OT, stockage WORM immuable, detection d'anomalies"
+
+[[transition_matrix]]
+layer = "Cryptographie"
+current_eaas_control = "TLS 1.3, JWT"
+target_certifiable_control = "HSM, TPM 2.0, PKI X.509 OT, chiffrement post-quantique (PQC), classification"
+
+[[transition_matrix]]
+layer = "Gestion des acces"
+current_eaas_control = "OAuth2 / OIDC"
+target_certifiable_control = "RBAC/ABAC, MFA materielle, cartes a puce, habilitation sectorielle"
+
+[[transition_matrix]]
+layer = "Deploiement"
+current_eaas_control = "Docker / Kubernetes standard"
+target_certifiable_control = "Environnements isoles, Zones & Conduits (IEC 62443), Data Diodes"
+
+[cctp]
+reference = "PROJET-OT-SEC-2026"
+title = "Fourniture et Mise en Oeuvre d'une Architecture EaaS / Supela Certifiable pour Environnement Critique (OT/ICS, Gouvernement, Defense)"
+reference_standards = [
+    "IEC 62443-2-1",
+    "IEC 62443-3-3",
+    "IEC 62443-4-2",
+    "NIST SP 800-82",
+    "ISO/IEC 15408 (Common Criteria EAL4+)",
+    "ISO 19011:2026",
+]
+deliverables = [
+    "Architecture Technique Detaillee (flux Purdue, Zones & Conduits, haute disponibilite)",
+    "Rapport de tests de penetration par tiers independant (couches logicielles et materielles)",
+    "Preuves de conformite IEC 62443-4-2 (composants) et IEC 62443-3-3 (systeme)",
+    "Guide de deploiement securise, durcissement et procedures de maintenance hors-ligne",
+    "Plan de formation et preuves d'habilitation / competence des equipes OT et securite",
+]
+training_requirements = [
+    "Hygiene cyber OT pour operateurs et automaticiens (interdiction cle USB non approuvee, gestion supports amovibles)",
+    "Administration PKI OT, gestion des certificats X.509 machines, MFA materielle et politiques RBAC/ABAC",
+    "Exercices periodiques de reponse a incident et reprise d'activite (PRA/DRP, cible RTO <= 15 minutes)",
+    "Trace d'audit obligatoire : feuilles de presence signees et attestations de competence pour audit ISO 19011:2026",
+]
+acceptance_criteria = [
+    "FAT/SAT Temps Reel : rapport cyclictest sous charge critique prouvant latence < 1 ms et jitter moyen < 10 us",
+    "FAT/SAT Reseau Purdue : validation zero-bypass bloquant tout flux direct L4 Enterprise -> L3 Production / L2 Fieldbus",
+    "FAT/SAT Data Diode : verification physique unidirectionnelle (fibre optique / zero voie retour) et signature DMZ",
+    "FAT/SAT IAM & Logs : rejet des comptes admin partages, verification MFA/X.509, immuabilite WORM et transfert SIEM",
+    "Supply Chain & Securite : SBOM signe livre avec 0 CVE critique non attenuee et rapport pentest tiers clos",
+    "Resilience & PRA : exercice de bascule prouvant disponibilite cible 99.999% et RTO <= 15 minutes",
+]
+
+[cctp.evaluation_weights]
+normative_compliance = 30
+realtime_performance = 25
+intrinsic_security = 25
+sector_experience = 10
+tco_5y = 10
+
+[[requirements]]
+id = "REQ-OT-RT-01"
+sector = "ot_ics"
+pillar = "P1_REALTIME_VIRTUALIZATION"
+standard = "IEC 62443-4-2 / Temps Reel"
+title = "Determinisme temps reel des conteneurs critiques (< 1 ms latence, < 10 us jitter)"
+verification_method = "Gate logicielle evaluate_realtime_budget + benchmark materiel cyclictest FAT/SAT"
+evidence_status = "SPECIFIED_SOFTWARE_GATE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_realtime_budget_gate"
+acceptance_criteria = "Latence bout-en-bout < 1.0 ms et jitter moyen < 10.0 us sur noyau PREEMPT_RT / CPU dedie"
+
+[[requirements]]
+id = "REQ-OT-NET-01"
+sector = "ot_ics"
+pillar = "P2_INDUSTRIAL_FIREWALL_DPI"
+standard = "IEC 62443-2-1 / 3-3"
+title = "Segmentation Purdue (Zones & Conduits) et pare-feu DPI Modbus TCP / Profinet / OPC UA"
+verification_method = "Gate logicielle evaluate_purdue_conduit + audit regles allow-list DPI ASIC/FPGA"
+evidence_status = "SPECIFIED_SOFTWARE_GATE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_purdue_conduit_and_data_diode_gate"
+acceptance_criteria = "Aucun pont direct L4->L3/L2 ; inspection semantique active avec surcout < 1 us"
+
+[[requirements]]
+id = "REQ-OT-DIODE-01"
+sector = "ot_ics"
+pillar = "P3_DATA_DIODE_ISOLATION"
+standard = "IEC 62443-3-3"
+title = "Etanchéite unidirectionnelle OT -> IT par Data Diode physique ou passerelle DMZ signee"
+verification_method = "Gate logicielle evaluate_purdue_conduit(diode_direction) + audit physique fibre optique"
+evidence_status = "SPECIFIED_SOFTWARE_GATE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_purdue_conduit_and_data_diode_gate"
+acceptance_criteria = "Flux physique strictement unidirectionnel OT -> IT ; blocage de toute ecriture inverse"
+
+[[requirements]]
+id = "REQ-OT-IAM-01"
+sector = "ot_ics"
+pillar = "P4_IAM_OT"
+standard = "IEC 62443-4-2 / NIST SP 800-53"
+title = "MFA materielle, certificats X.509 machines, RBAC/ABAC et zero compte admin partage"
+verification_method = "Gate logicielle evaluate_iam_ot_access + verification PKI OT / HSM"
+evidence_status = "SPECIFIED_SOFTWARE_GATE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_iam_ot_access_gate"
+acceptance_criteria = "Rejet fail-closed de tout compte partage, sans MFA, sans X.509 ou hors fenetre de maintenance"
+
+[[requirements]]
+id = "REQ-OT-LOG-01"
+sector = "ot_ics"
+pillar = "P5_IMMUTABLE_AUDIT_COMPLIANCE"
+standard = "IEC 62443-3-3 / ISO 27001 / NIS2"
+title = "Journalisation signee a la source, stockage WORM immuable et centralisation SIEM OT"
+verification_method = "Invariant TOML require_worm_audit_logs + test WORM SAT et verification SIEM"
+evidence_status = "NOT_DEMONSTRATED_HARDWARE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_validate_supela_cert_passes_with_integrity"
+acceptance_criteria = "Aucun effacement ou alteration possible sur WORM ; correlation SIEM temps reel active"
+
+[[requirements]]
+id = "REQ-OT-TWIN-01"
+sector = "ot_ics"
+pillar = "P5_IMMUTABLE_AUDIT_COMPLIANCE"
+standard = "IEC 62443-2-1 / PRA"
+title = "Validation des correctifs en bac a sable / Digital Twin avant mise en production (RTO <= 15 min)"
+verification_method = "Invariant max_rto_minutes <= 15 + exercice PRA/DRP en environnement jumeau"
+evidence_status = "NOT_DEMONSTRATED_HARDWARE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_local_sbom_and_exporters"
+acceptance_criteria = "Zero interruption imprevue des boucles critiques ; RTO mesure <= 15 minutes"
+
+[[requirements]]
+id = "REQ-GOV-SOV-01"
+sector = "government"
+pillar = "P3_DATA_DIODE_ISOLATION"
+standard = "ANSSI / FedRAMP / eIDAS / RGPD"
+title = "Souverainete d'hebergement, chiffrement de bout en bout et non-repudiation"
+verification_method = "Revue documentaire CCTP + audit d'hebergement souverain et identites eIDAS"
+evidence_status = "NOT_DEMONSTRATED_HARDWARE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_local_sbom_and_exporters"
+acceptance_criteria = "Localisation nationale verifiable, cles sous controle souverain, preuves de non-repudiation"
+
+[[requirements]]
+id = "REQ-GOV-HSM-01"
+sector = "government"
+pillar = "P4_IAM_OT"
+standard = "ANSSI / Common Criteria EAL4+"
+title = "Root of Trust materielle (TPM 2.0, Secure Boot, HSM qualifie)"
+verification_method = "Invariant require_hardware_root_of_trust + attestation TPM/HSM sur cible"
+evidence_status = "NOT_DEMONSTRATED_HARDWARE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_validate_supela_cert_passes_with_integrity"
+acceptance_criteria = "Cles privees non extractibles du HSM ; chaine Secure Boot attestee par TPM 2.0"
+
+[[requirements]]
+id = "REQ-DEF-MLS-01"
+sector = "defense"
+pillar = "P4_IAM_OT"
+standard = "NATO STANAG / Bell-LaPadula"
+title = "Isolation multi-niveaux de classification (Unclassified -> Top Secret) sans retrogradation"
+verification_method = "Gate logicielle evaluate_bell_lapadula (No Read Up / No Write Down) + evaluation CC"
+evidence_status = "SPECIFIED_SOFTWARE_GATE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_bell_lapadula_mls_gate"
+acceptance_criteria = "Blocage systematique de toute lecture montante et ecriture descendante entre niveaux"
+
+[[requirements]]
+id = "REQ-DEF-PQC-01"
+sector = "defense"
+pillar = "P3_DATA_DIODE_ISOLATION"
+standard = "NIST PQC / MIL-STD-810 / MIL-STD-461 / TEMPEST"
+title = "Cryptographie post-quantique, mode degrade air-gap et blindage physique/EM"
+verification_method = "Qualification laboratoire MIL-STD / TEMPEST et profil cryptographique PQC"
+evidence_status = "NOT_DEMONSTRATED_HARDWARE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_local_sbom_and_exporters"
+acceptance_criteria = "Conformite MIL-STD-810/461, attestation TEMPEST et algorithmes PQC valides"
+
+[[requirements]]
+id = "REQ-DEF-FORMAL-01"
+sector = "defense"
+pillar = "P5_IMMUTABLE_AUDIT_COMPLIANCE"
+standard = "Common Criteria EAL4+ a EAL7 / CMMC Level 3+"
+title = "Verification formelle des noyaux critiques (B-method, TLA+, Coq, Frama-C)"
+verification_method = "Preuves formelles reproductibles et evaluation tierce partie EAL7 / CMMC"
+evidence_status = "NOT_DEMONSTRATED_HARDWARE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_validate_supela_cert_passes_with_integrity"
+acceptance_criteria = "Preuves de non-retrogradation et de conformite formelle acceptees par evaluateur agree"
+
+[[requirements]]
+id = "REQ-SUP-SBOM-01"
+sector = "ot_ics"
+pillar = "P5_IMMUTABLE_AUDIT_COMPLIANCE"
+standard = "IEC 62443-4-1 / DevSecOps"
+title = "Build reproductible, provenance logicielle et SBOM scelle SHA-256 (signature requise)"
+verification_method = "Generation SBOM local generate_local_sbom + signature CI/CD hors-ligne"
+evidence_status = "SPECIFIED_SOFTWARE_GATE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_local_sbom_and_exporters"
+acceptance_criteria = "SBOM complet scelle SHA-256 pour tous les modules Supela ; signature code-signing sur release"
+
+[[requirements]]
+id = "REQ-AUD-19011-01"
+sector = "government"
+pillar = "P5_IMMUTABLE_AUDIT_COMPLIANCE"
+standard = "ISO 19011:2026"
+title = "Auditabilite continue distinguant strictement Observe, Infere et Non demontre"
+verification_method = "Validateur validate_supela_cert + paquet d'audit build_audit_package"
+evidence_status = "SPECIFIED_SOFTWARE_GATE"
+test_ref = "tests/test_supela_cert.py::TestSupelaCert::test_validate_supela_cert_passes_with_integrity"
+acceptance_criteria = "Rapports d'audit structures conformes a VALIDATEURS.md et ISO 19011:2026 sans faux positif"
