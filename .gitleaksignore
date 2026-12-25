@@ -59,4 +59,8 @@ ed2fe1f48413f5644010e84452fe6b994697243f:supela-k3-pierre/evidence/worm-publicat
 ed2fe1f48413f5644010e84452fe6b994697243f:supela_crypto.py:generic-api-key:31
 ed2fe1f48413f5644010e84452fe6b994697243f:verifier-controlroom/verifier_controlroom.py:jwt:91
 ed2fe1f48413f5644010e84452fe6b994697243f:verify-snapshot/snapshot.sig.json:generic-api-key:1
+c878f100a19649dc54a7f6e99f3f9c8babb6815a:supela_bench/tasks/supela-001-proxy-fail-closed/task.toml:generic-api-key:4
+c878f100a19649dc54a7f6e99f3f9c8babb6815a:supela_cert/anti_artex.py:generic-api-key:201
+c878f100a19649dc54a7f6e99f3f9c8babb6815a:supela_config/INTEGRITY.json:generic-api-key:15
+c878f100a19649dc54a7f6e99f3f9c8babb6815a:supela_omega/INTEGRITY.json:generic-api-key:14
 fe2806b01f51297901ea6d2657cf0a560d49be8f:secure-rag-qdrant/.env.example:generic-api-key:47

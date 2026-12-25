@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
 
   # binder/requirements.txt has no uv.lock. The root project is updated
   # through the uv ecosystem below so pyproject.toml and uv.lock move together.
